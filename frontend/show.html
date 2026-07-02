@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Seats — Tickit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="container">
+    <!-- Booking confirmed view -->
+    <div id="confirmed-view" class="hidden" style="max-width:420px; margin:48px auto; text-align:center;">
+      <h1>Booking Confirmed 🎉</h1>
+      <p class="dim">Reference: <span id="confirmed-ref" style="color:var(--orange-500); font-weight:600;"></span></p>
+      <p class="dim">A QR code ticket has been emailed to you.</p>
+      <button class="primary" style="margin-top:24px;" onclick="window.location.href='bookings.html'">
+        View My Bookings
+      </button>
+    </div>
+
+    <!-- Main booking view -->
+    <div id="main-view" class="layout-two-col">
+      <div>
+        <h1>Select Your Seats</h1>
+
+        <div class="legend">
+          <span><span class="swatch" style="background:var(--available);"></span>Available</span>
+          <span><span class="swatch" style="background:var(--selected);"></span>Selected</span>
+          <span><span class="swatch" style="background:var(--held);"></span>Held</span>
+          <span><span class="swatch" style="background:var(--booked);"></span>Booked</span>
+        </div>
+
+        <div id="seat-map"></div>
+
+        <div id="waitlist-panel" class="card hidden" style="margin-top:20px;">
+          <p class="small dim" style="margin-bottom:8px;">Sold out categories — join the waitlist:</p>
+          <div id="waitlist-buttons"></div>
+        </div>
+      </div>
+
+      <div class="summary-panel">
+        <h2>Your Selection</h2>
+        <p class="small dim" id="no-selection">No seats selected yet.</p>
+        <ul id="selection-list" class="small" style="list-style:none; padding:0; margin:0 0 10px;"></ul>
+        <p style="font-weight:600;">Total: $<span id="total">0.00</span></p>
+
+        <p class="small" id="hold-timer" style="color:var(--teal-700); font-weight:600; display:none;"></p>
+        <p class="error hidden" id="error"></p>
+
+        <button class="primary" id="hold-btn" disabled style="width:100%;">Hold Seats</button>
+        <button class="success hidden" id="confirm-btn" style="width:100%;">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/show.js"></script>
+</body>
+</html>

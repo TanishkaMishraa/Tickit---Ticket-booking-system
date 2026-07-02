@@ -1,0 +1,33 @@
+# --- Environment / secrets ---
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# --- Dependencies ---
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# --- Build artifacts ---
+dist/
+build/
+out/
+.next/
+*.egg-info/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+npm-debug.log*
+
+# --- Packaging (not part of the source submission) ---
+*.zip

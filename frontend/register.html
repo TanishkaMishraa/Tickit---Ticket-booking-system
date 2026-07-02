@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Tickit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="container-sm">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <button class="back-btn" onclick="window.location.href='login.html'" aria-label="Back">←</button>
+        <h1>Get Started Today</h1>
+      </div>
+      <div class="auth-card-body">
+        <form id="register-form">
+          <div>
+            <label class="field-label">Full Name</label>
+            <input type="text" id="full_name" placeholder="Your name" required />
+          </div>
+          <div>
+            <label class="field-label">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label class="field-label">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required />
+          </div>
+          <div>
+            <label class="field-label">I am a</label>
+            <select id="role">
+              <option value="customer">Customer</option>
+              <option value="organiser">Organiser</option>
+            </select>
+          </div>
+          <p class="error hidden" id="error"></p>
+          <button type="submit" class="primary" id="submit-btn">Create Account</button>
+        </form>
+        <p class="auth-footer">
+          Already have an account? <a href="login.html">Log In</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

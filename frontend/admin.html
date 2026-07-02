@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Tickit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="container" style="max-width:460px;">
+    <h1>Admin — Create Venue</h1>
+    <form id="venue-form">
+      <input type="text" id="name" placeholder="Venue name" required />
+      <input type="text" id="address" placeholder="Address" />
+
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;">
+          <label class="small dim">Rows</label>
+          <input type="number" id="rows" min="1" value="5" />
+        </div>
+        <div style="flex:1;">
+          <label class="small dim">Seats per row</label>
+          <input type="number" id="cols" min="1" value="10" />
+        </div>
+      </div>
+
+      <div>
+        <label class="small dim">Premium rows (from front)</label>
+        <input type="number" id="premium_rows" min="0" value="2" />
+      </div>
+
+      <p class="small dim" id="layout-desc"></p>
+
+      <p class="error hidden" id="error"></p>
+      <p class="success-text hidden" id="success"></p>
+      <button type="submit" class="primary">Create Venue</button>
+    </form>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

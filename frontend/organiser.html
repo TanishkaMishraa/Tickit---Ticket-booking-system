@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organiser Dashboard — Tickit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="container">
+    <h1>Organiser Dashboard</h1>
+
+    <div class="card" style="margin-bottom:32px; max-width:460px;">
+      <h2>Create Event + Show</h2>
+      <form id="create-form">
+        <input type="text" id="title" placeholder="Title" required />
+        <textarea id="description" placeholder="Description" rows="2"></textarea>
+        <select id="event_type">
+          <option value="movie">Movie</option>
+          <option value="concert">Concert</option>
+        </select>
+        <select id="venue_id">
+          <option value="">Select venue</option>
+        </select>
+
+        <div id="pricing-fields"></div>
+
+        <div style="display:flex; gap:8px;">
+          <input type="date" id="show_date" style="flex:1;" />
+          <input type="time" id="show_time" style="flex:1;" />
+        </div>
+
+        <p class="error hidden" id="error"></p>
+        <button type="submit" class="primary">Create</button>
+      </form>
+    </div>
+
+    <h2>Your Events</h2>
+    <div id="event-list" style="display:flex; flex-direction:column; gap:16px;"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/organiser.js"></script>
+</body>
+</html>
