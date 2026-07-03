@@ -8,7 +8,12 @@ Listens for Redis key-expiry events and reacts:
     next customer for that seat's category.
 
 Requires Redis config: `notify-keyspace-events Ex` (E = keyevent events,
-x = expired events). Run this as a standalone process:
+x = expired events). This listener sets that config itself at startup via
+CONFIG SET rather than relying on a `redis-server --notify-keyspace-events`
+startup flag, since managed/hosted Redis providers (Render Key Value,
+Upstash, Redis Cloud, etc.) don't let you control the server's startup
+command — CONFIG SET works the same way whether Redis is a local Docker
+container or a managed instance elsewhere. Run this as a standalone process:
 
     python -m app.listeners.expiry_listener
 
@@ -38,6 +43,17 @@ async def handle_expired_key(key: str) -> None:
 
 
 async def run_listener() -> None:
+    try:
+        await redis_client.config_set("notify-keyspace-events", "Ex")
+        print("[expiry-listener] notify-keyspace-events enabled via CONFIG SET")
+    except Exception as e:
+        # Some managed Redis providers restrict CONFIG SET entirely. If so,
+        # notify-keyspace-events must be enabled another way (provider
+        # dashboard, or a startup flag if you control the server) or this
+        # listener won't receive expiry events at all.
+        print(f"[expiry-listener] WARNING: could not set notify-keyspace-events via CONFIG SET ({e}). "
+              f"If your Redis provider blocks CONFIG SET, enable 'notify-keyspace-events Ex' another way.")
+
     pubsub = redis_client.pubsub()
     await pubsub.psubscribe("__keyevent@0__:expired")
     print("[expiry-listener] subscribed to expired keyspace events")
