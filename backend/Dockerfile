@@ -2,6 +2,13 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# Prevents Python from buffering stdout/stderr. Without this, print()
+# output (like the expiry-listener's startup/status logs) can sit in a
+# buffer and never reach the platform's log collector if the container
+# stops before the buffer flushes — showing "Starting Container" then
+# "Stopping Container" with nothing in between, even though the code ran.
+ENV PYTHONUNBUFFERED=1
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
